@@ -1,0 +1,11 @@
+{
+  "name": "buffy-put-together",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-page site that puts the agent's parts together.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
