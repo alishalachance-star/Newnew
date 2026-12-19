@@ -39,6 +39,10 @@
     "site-data.json": {
       "desc": "The list of connected apps and the notes for workspace files. The build reads this file.",
       "added": true
+    },
+    "site-worker.mjs": {
+      "desc": "The live site Worker. It serves index.html from the main branch, so the live page follows the repo.",
+      "added": true
     }
   }
 }
