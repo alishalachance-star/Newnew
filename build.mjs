@@ -43,6 +43,11 @@ function countWord(n) {
   return (COUNT_WORDS[n] || String(n)).replace(/^./, (c) => c.toUpperCase());
 }
 
+// The day this build checked the workspace files and the apps list.
+function checkedDate() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 function renderApps(apps) {
   return apps
     .map(
@@ -114,6 +119,9 @@ export async function build() {
   html = fillInline(html, "apps-count", `${countWord(data.apps.length)} ${data.apps.length === 1 ? "app is" : "apps are"} connected`);
   html = fillInline(html, "files-count", `${countWord(files.length)} ${files.length === 1 ? "file" : "files"} in all`);
   html = fillInline(html, "apps-names", `${nameList(appNames)} are connected`);
+  const date = checkedDate();
+  html = fillInline(html, "checked-date", date);
+  html = fillInline(html, "apps-checked", date);
 
   await writeFile(join(root, "index.html"), html);
   return { apps: data.apps.length, files: files.length };
